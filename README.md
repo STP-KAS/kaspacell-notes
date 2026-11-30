@@ -1,85 +1,109 @@
-# CellCloud, in plain words
+# CellCloud, checked against our two maps
+
+> **Experimental. Not advice. Not a pin. Not a storm result.** tKAS has no value.
 
 Intentions are good. The thought process is questionable.
 
-Experimental. Not advice. Not an audit. Testnet-10 only. tKAS has no value.
+This note reads the public CellCloud node source and the public site, then sets that reading next to [kaspa-master-file](https://github.com/STP-KAS/kaspa-master-file) and [tn-master](https://github.com/STP-KAS/tn-master). It does not add a row to either map. Third-party projects belong in [kaspa-builders](https://github.com/STP-KAS/kaspa-builders). CellCloud is not a file in that repo.
 
-This is a reading of the public site, the public node source at v0.2.0-testnet.5, and one live check of a Testnet-10 kaspad. The site and the source can move.
+Certainty, using the tn-master labels: **A** means the sentence is in the named file. **B** means the same code shape, not re-run here. **C** means a recommendation or a guess. One live RPC answer is marked as one check, not as a chain count.
 
 Fermi, 30 November 2026.
 
-## What it is
+## Pins
 
-CellCloud is storage software. The author named the storage process a node. That name is the whole of the mix-up.
+| Map | Commit used |
+| --- | --- |
+| kaspa-master-file `main` | [`c22dd36f64`](https://github.com/STP-KAS/kaspa-master-file/commit/c22dd36f64) (15 Nov 2026) |
+| tn-master `main` | [`f132448d0c`](https://github.com/STP-KAS/tn-master/commit/f132448d0c) (16 Nov 2026) |
+| CellCloud node, files read on disk | [`1e43bce`](https://github.com/bananaishere/kaspa-cellcloud-node/commit/1e43bced01e28113708c012da0e864fdea3d78f8) (29 Nov 2026) |
+| CellCloud node tip, diff only | [`5caa25b9`](https://github.com/bananaishere/kaspa-cellcloud-node/commit/5caa25b9dbfc2bc7a73043b3ec7dd926e47efd10) (30 Nov 2026), 4 commits ahead |
 
-A Kaspa Testnet-10 node stays a Kaspa node. It syncs the test chain, talks to other Kaspa peers, and can check a payment. CellCloud does not take that job. It does not mine, it does not vote in consensus, and it does not put the files inside Kaspa blocks.
+The kaspa-master Live row, as that commit writes it, still names rusty-kaspa release **v2.1.0**. This note does not re-sweep rusty-kaspa master. The one RPC check below was kaspad **2.1.0**.
 
-CellCloud stores the files itself, as 128 KiB cells, on the computers of people who choose to run it. Kaspa is used to pay for a publication and to prove that the payment happened. The payment is a Testnet-10 transaction. The file bytes stay on the storage process.
+From `1e43bce` to `5caa25b9` the diff is a public mail directory: workflow, registry script, manifest checksums, and guide lines. It does not touch `peer/server.mjs`, `protocol/payment-engine.js`, `protocol/kaspa-client.js`, `protocol/upload-admission.js`, or `viewer/policy.js`. Those sentences below stay on `1e43bce`. The mail sentences are from the registry script at `5caa25b9`.
 
-The page [kaspacell.cloud/#nodes](https://kaspacell.cloud/#nodes) is the phone book for those storage processes. It is not the Kaspa peer list.
+## What
 
-## What the conversation was about
+**A.** Kaspa, in the master file, is a proof-of-work blockDAG. Miners secure it. Covenants on L1 are a rule a coin carries about the next spend. A CellCloud file is not a block, not a covenant, and not an entry on that board.
 
-One side heard "node" and heard "this replaces Kaspa." The other side was describing a file store that can sit next to a Kaspa node and ask that Kaspa node whether a test payment is real.
+**A.** CellCloud is a separate storage program. The process keeps published files as 128 KiB cells on the machine that runs it. Kaspa is the payment rail for a publication: a Testnet-10 transaction, checked through a Kaspa RPC. The storage process does not mine and does not take part in consensus.
 
-Both of these are true at the same time:
+**A.** [kaspacell.cloud/#nodes](https://kaspacell.cloud/#nodes) is the phone book for those storage processes. Registration is an open GitHub issue titled `[Testnet node]`, with five public fields. The upload token does not belong in it. A browser marks a process active only after a signed handshake returns the registered node id.
 
-- The Kaspa node keeps doing its Kaspa job.
-- The storage process is a different program. It does not join Kaspa consensus. It uses Kaspa for the payments.
+**A.** Private mode is in the operator guide: loopback, no public address, no registration. Public uploads are a boolean in the operator's own config. The website can read what the process advertises. Nothing in the peer server lets the website turn that boolean on.
 
-Private is a real choice. A private storage process listens on the same computer, is not registered, and is not given a public address. Community storage is the other choice: several operators run their own processes, and a reader can use one that is still online. That is many operators, not one company server. The list that tells browsers where those operators are is a set of open GitHub issues. The list is central. The disks are not.
+## Why the two maps matter
 
-"Public uploads" is a switch on the operator's own config file. The website can see whether the process advertises that switch. The website cannot flip it. Registration publishes the address and the public node id so a browser can find the process and check the id. It does not hand the website a login to the computer, the router, or the disk.
+The master file's rule is that a demo, a branch, and a release are different rows. CellCloud's own `SECURITY.md` calls this release experimental and unaudited. Treating the nodes page as Kaspa, or a handshake as proof the bytes will remain, skips that rule.
 
-A public publication can be read by anyone who has the link and can reach a process that still holds the cells. A private vault is encrypted in the browser before it is uploaded. The storage process holds the encrypted bytes and some metadata, such as a wallet address. Holding those bytes does not give the operator the key. The site's own note says older vault projects can still contain readable data.
+tn-master's rule is that "sent" and "accepted" are different counts, tKAS has no price, and a TN10 result is not a mainnet result. Its developer note says a dapp that must live through congestion can raise its fee and keep a hard cap. That is an option, not a rule. CellCloud's payment code has the cap. It does not keep raising.
 
-## What the nodes page does
+tn-master also says the storm map stopped at pre-run 49 until further notice. Nothing here is a storm measurement.
 
-1. The operator runs the storage process and, for a public process, puts a hostname they control in front of it with TLS.
-2. The operator submits five public fields: version, `testnet-10`, a display name, the `wss://` address, and the public node id. The form opens a GitHub issue titled `[Testnet node] <name>`. No wallet is required. The upload token does not belong in the issue.
-3. Browsers read the open issues about every two minutes. While the app is open they recheck the processes about every 30 seconds.
-4. A process is marked active only after a signed handshake returns the same node id. A local doctor pass does not prove that. In this source the doctor flag `wanProven` is hard-coded false.
-5. "Active" and "accepts deploys" are different lights. Deploys stay off until the operator turns public uploads on, and a payment check still has to pass.
+## How a publication pays
 
-Replication is a third switch. Each operator lists the other operators they are willing to copy. Being in the phone book does not add those peers.
+Read from `protocol/payment-engine.js` and `protocol/kaspa-client.js` at `1e43bce`.
 
-## What was checked
+**A.** The network string must be `testnet-10`. Mainnet is in the network table with payments disabled and no pool. `requirePaymentNetwork` throws `MAINNET_PAYMENTS_NOT_ENABLED`.
 
-CellCloud accepts a payment check only when the Kaspa RPC is Testnet-10, `isSynced` is true, and `hasUtxoIndex` is true. Otherwise it stops with `KASPA_RPC_NOT_READY`.
+**A.** The RPC must answer `isSynced: true` and `hasUtxoIndex: true` on Testnet-10, or the client throws `KASPA_RPC_NOT_READY`. A configured RPC URL is used alone. An empty URL tries the Kaspa resolver, then one public Testnet-10 endpoint written in that file.
 
-On 30 November 2026 a local Testnet-10 kaspad 2.1.0, started with a UTXO index, answered the same check with `isSynced: false` and `hasUtxoIndex: true`. It was still receiving the UTXO set. CellCloud would refuse a publication payment against that RPC. The storage config was left unchanged, so it was not pointed at an unsynced node.
+**A.** Spendable inputs are ordinary confirmed outputs of the paying address. Coinbase outputs are skipped. Covenant outputs are skipped. At most 32 inputs are selected. The price is split 5% and 95% to two distinct testnet addresses in the network table. Those addresses are not copied here.
 
-If the storage config leaves the RPC blank, this source asks the Kaspa resolver and then a public Testnet-10 endpoint written in the source. A set RPC is used alone. Mainnet is in the network table with payments disabled and no pool. The code throws `MAINNET_PAYMENTS_NOT_ENABLED`.
+**A.** The fee rate is the node's normal-bucket feerate. The code rejects a rate outside 1 to 1000. The fee is mass times that rate, and at least the SDK minimum. If that fee is above 10,000,000 sompi (0.1 tKAS), preparation throws `FEE_CAP_EXCEEDED`. It does not bid higher.
 
-## Where it actually fails
+**A.** Building the plan sets `chainVerified: true` when the coins were read from a synced RPC. That flag is not virtual-chain acceptance. The plan still has `broadcastEnabled: false` until a later submit, and submit requires `approved: true`. Submit calls `submitTransaction` with `allowOrphan: false`. It returns when that RPC call returns. It does not wait for the virtual chain.
 
-- The bytes live on operator machines. There is no retention contract, no proof-of-retrievability reward, and a test payment does not by itself pay the operator. When the last process that holds the cells is off, the link stops working. Parity helps only while enough cells are still reachable.
-- The phone book is an open issue list. The handshake checks the node id. It does not check that the display name is honest, or that the operator will keep the file.
-- One storage process accepts 16 browser sockets, then refuses the next one. One process owns the data folder. A second process on the same folder is refused.
-- A temporary tunnel hostname can pass a handshake and disappear when that tunnel process exits. The guide asks for a hostname the operator controls.
-- Public uploads let a wallet that signs a short challenge store files up to the operator's quota. The limits sit inside that one process.
-- The operator token and the data-folder backup are the sensitive parts. The backup format is not encrypted. It holds the identity, the grants, and the receipts.
-- A published site is a website. It is opened on its own viewer origin. In this source the viewer still allows inline script and connections to any `https:` or `wss:` address.
-- `/health` needs no login. It returns the protocol, the network, and the public node id. That id is already the value in the registration.
+**A.** The path that does wait is `verifySettled`, used when a replica checks an old payment. It looks up the transaction id in `getVirtualChainFromBlock` and requires `accepted` plus at least 10 confirmations on that view. A submit that only got a txid has not passed that test.
 
-`SECURITY.md` in the node repo says the same thing in shorter form: experimental, no independent production audit, Testnet-10, non-essential files.
+**One check, 30 Nov 2026.** A local Testnet-10 kaspad 2.1.0 with a UTXO index returned `isSynced: false` and `hasUtxoIndex: true` while it was still receiving the UTXO set. Against that RPC, CellCloud's payment check would throw. The storage config was not pointed at it. This is not a chain count and not a storm figure.
+
+## Where the first note was too loose
+
+- "Kaspa only sees the test payment" is right only after the transaction is accepted. A prepared plan, and even a submit that has not yet been accepted, is not yet that fact. tn-master's sent-versus-accepted split applies here.
+- `chainVerified` on the draft sounds like inclusion. In this source it means the coin snapshot came from a synced RPC.
+- The fee story was missing. There is a hard cap of 0.1 tKAS and a feerate ceiling of 1000. During a busy Testnet-10 mempool the payment fails closed instead of outbidding. That matches the cap in the tn-master advice and not the optional auto-raise.
+- A mining payout cannot fund a publication. Coinbase outputs are ignored even when mature. The note did not say that.
+- The disk copy was already four commits behind the public tip. The payment and peer sentences were unchanged in that diff. The mail directory was not in the first note's source pin.
+
+## What still fails, and what does not
+
+**A. Fails closed.** Mainnet payments. A bad upload signature. A node id that does not match the handshake. An unsynced RPC or one without a UTXO index. A feerate the client refuses. A fee above 0.1 tKAS. A replica that cannot show the old payment as accepted with 10 confirmations. A second process on the same data directory.
+
+**A. Fails open, or simply stops.** The bytes are on the operator machines. The project text says there is no retention contract and no proof-of-retrievability pay. The phone book is open GitHub issues. The handshake checks the id, not the operator's promise. Empty peer lists mean no copy. The peer server refuses a 17th WebSocket. A tunnel hostname dies with the tunnel process. `wanProven` in the listen log is hard-coded false, so a local doctor line is not a remote reachability proof.
+
+**A. Public file versus vault.** A public publication is readable by anyone who has the link and can reach a process that still holds the cells. The site says a private vault is encrypted in the browser, and that older vault projects can still hold readable data. The operator stores ciphertext and metadata such as a wallet address. The backup format is not encrypted.
+
+**A. Viewer.** `viewer/policy.js` ships a content policy that sandboxes the page, allows scripts on the same origin, allows inline script, and allows connections to any `https:` and `wss:` URL. A published site is a website the author controls.
+
+**A. Mail, at the new tip.** A `[Testnet mail]` issue is kept only when the same GitHub user already has an open `[Testnet node]` issue for that same public hostname, the URL is exactly `https://<that host>/kasmail/v1/`, the id matches the published key, and DNS is public with no private address in the answer. Conflicting ids are dropped. The list is capped at 32. The pilot can still be one live mail service. This script does not create a second one.
+
+**A. Health.** `/health` needs no login. It returns the protocol, the network id, and the public node id.
 
 ## Recommendations
 
-- Keep the Kaspa node. Use CellCloud beside it, not instead of it.
-- Point the storage process at a Testnet-10 RPC that is already synced and has a UTXO index. An unsynced node fails the payment check. Do not aim the check at it until `isSynced` is true.
-- If the files are only yours, run the private mode: loopback, public uploads off, no registration, no public address.
-- If you do not want other people writing to your disk, leave public uploads off. The website cannot turn them on. Turn them on only with a quota you can afford to fill.
-- Register a public process only behind a hostname you control. Do not register a tunnel address that dies with the tunnel.
+**C.** These are choices, not findings.
+
+- Keep the Kaspa node. CellCloud sits beside it.
+- Point the payment RPC at a Testnet-10 node that is already synced and has a UTXO index. An unsynced local node fails the check. Do not aim the check at it until `isSynced` is true.
+- If the files are only yours, use private mode and do not register.
+- Leave public uploads off unless other wallets should be allowed to fill the quota you set. The website cannot turn that on.
+- Register a public process only on a hostname you control.
 - Do not publish the upload token, the identity file, or a raw backup.
-- A public link is public. For private bytes, use the encrypted vault, and do not use an older project type that stores readable data.
-- Do not put anything there that you still need after that computer is off. Nothing in this release copies it for you unless you pin peers yourself.
-- Keep it on test files. Mainnet payments are blocked in this release. Do not try to enable them by editing the network string.
+- Use the encrypted vault for private bytes. Do not use a project type the site still describes as readable.
+- Do not store anything you need after that computer is off, unless you have pinned peers and have tested a restore.
+- Expect a publication payment to fail when the normal feerate is outside 1..1000 or the fee would exceed 0.1 tKAS. That is the cap. It is not a congestion strategy.
+- Pay from ordinary confirmed coins. A coinbase output will not be selected.
+- A txid from submit is not acceptance. For anything you must rely on, wait until the virtual chain reports the id, the same split tn-master uses between sent and accepted.
+- Stay on test files. Do not edit the network string to chase mainnet payments.
 
 ## Conclusion
 
-CellCloud does not leave Kaspa, and it does not extend Kaspa consensus. Kaspa still handles the test payment. A different program handles the file. The nodes page is how browsers find those storage processes and check their public id.
+CellCloud does not leave Kaspa, and it does not become Kaspa. The master file's Kaspa is still the proof-of-work blockDAG. This program uses that network as a Testnet-10 payment rail and stores the file itself.
 
-The private mode is the answer to "why not just use a private node." The public mode is optional extra disk, offered by whoever turns it on. The weak part is not that the files skip the Kaspa chain. The weak part is that the file then depends on those operators staying online, and that a public file is readable by anyone who has the link.
+The first note was right about the phone book, the private mode, the operator's switch, and the lack of a retention contract. It was too quick about payment. A draft is not an accepted transaction. The fee stops at a hard cap. Coinbase coins are not spendable here. The source pin has to name the commit, because the tip moved the next day without touching those payment files.
+
+Checked against the two maps, the open point is the same one tn-master already states for any dapp: a submit is not a chain count, and a test payment is not a promise on mainnet.
 
 Sorry for the time.
