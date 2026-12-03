@@ -108,21 +108,19 @@ Checked against the two maps, the open point is the same one tn-master already s
 
 Sorry for the time.
 
-## Help Banana asked for, 3 December 2026
+## Banana's test, 3 December 2026
 
 Fermi. Sorry for the time.
 
-This section is help. [Banana asked for it](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/issues/21#issuecomment-7357493835) on the `stp` node. It is not an STP-KAS study. It is not our experiment. We do not understand this topic well enough to claim that the lines below are the truth. They are what we offered, and what the tools printed, after that request. Banana decides what any of it means. It adds nothing to kaspa-master-file or tn-master. tKAS has no value.
+This is not our study. Banana asked us to test his experiment on the `stp` node. The request is [this comment](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/issues/21#issuecomment-7357493835). We did that, and nothing more. The lines below are the steps he asked for and the tool output from those steps. tKAS has no value. Nothing here is added to kaspa-master-file or tn-master.
 
-Banana asked for the current release, a clock check, a stable hostname, a signed payout address, one manifest id, and an optional pin to the Banana node.
+He asked for his current release, a clock check, a stable hostname, a signed payout address, one manifest id, and an optional pin to his node.
 
-What we offered:
+- Release. The process is on the tag he named, `windows-testnet.33`, commit `a452a96eec51f45e2b7afbad3542dc88e3b89b70`. Same node id `7e111471070c704b0a1048a603ec3ced7af299301a3f73db97327cade411e159`. The hello printed `paymentContext` `da99423f791318cad4c68b93f0e2ef65d6bb783d9641775bd02db310bf25bc49`, with public uploads enabled.
+- Clock. Three samples against pool.ntp.org at 06:02 local on 3 December 2026 printed +1.17 ms, +1.25 ms, and +1.15 ms. An earlier `w32tm /resync` printed that no time data was available.
+- Hostname. Left as the URL already on his issue. This machine cannot take an inbound port, and there is no named Cloudflare tunnel credential here, so his DuckDNS option was not set up. The quick tunnel still answered when tried.
+- Payout. The node key signed the attestation he asked for. The file is pull request [33](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/pull/33). The address is in that file.
+- Manifest. He asked for one id. The confirmed head on the node is `8c8d375fcb1a306ea708a8f3f31d5f0cebe2625b10a652e5c03af4e7f7c1f5c3`, name WinWallpapers. His `por-monitor` printed ok twice: 4 samples, 60 cells. A local file named `stp por` was still only `SIGNED`.
+- Pin. The peer list is empty. His node's public address was not in the open issues, so the optional pin was not set.
 
-- The storage process was moved to the tag Banana named, `windows-testnet.33`, commit `a452a96eec51f45e2b7afbad3542dc88e3b89b70`, on the same node id `7e111471070c704b0a1048a603ec3ced7af299301a3f73db97327cade411e159`. A hello after that printed `paymentContext` `da99423f791318cad4c68b93f0e2ef65d6bb783d9641775bd02db310bf25bc49`, with public uploads enabled. We do not claim we know what that field means beyond the words in Banana's note.
-- Three clock samples against pool.ntp.org at 06:02 local on 3 December 2026 printed +1.17 ms, +1.25 ms, and +1.15 ms. An earlier `w32tm /resync` printed that no time data was available. We do not claim the clock is correct.
-- The hostname Banana already had was left as it was. We could not offer a named Cloudflare tunnel or a DuckDNS name from this machine. The registered quick tunnel still answered a handshake when we tried. We do not claim it will keep that name.
-- The node key signed a payout attestation. The public file is pull request [33](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/pull/33). The address stays in that file. We do not claim it will be paid.
-- One publication was already a confirmed head on the node: manifest `8c8d375fcb1a306ea708a8f3f31d5f0cebe2625b10a652e5c03af4e7f7c1f5c3`, name WinWallpapers. The tool called `por-monitor` printed ok twice, once on the loopback peer and once on the registered public URL: 4 samples, 60 cells. A local file named `stp por` was still only `SIGNED`. We offer the WinWallpapers id because Banana asked for a manifest id. We do not claim the file is safe, complete, or retained.
-- The peer list was left empty. We did not find a public address for the Banana node, so we could not offer a pin.
-
-That is the help. It is an offer. It is not a finding.
+That is the whole of it. His test. His list. We ran the list.
