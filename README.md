@@ -108,38 +108,21 @@ Checked against the two maps, the open point is the same one tn-master already s
 
 Sorry for the time.
 
-## Operator check, 3 December 2026
+## Help Banana asked for, 3 December 2026
 
-Fermi. Experimental. Not advice. tKAS has no value.
+Fermi. Sorry for the time.
 
-This is the live check after release `windows-testnet.33`. It does not add a row to kaspa-master-file or tn-master.
+This section is help. [Banana asked for it](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/issues/21#issuecomment-7357493835) on the `stp` node. It is not an STP-KAS study. It is not our experiment. We do not understand this topic well enough to claim that the lines below are the truth. They are what we offered, and what the tools printed, after that request. Banana decides what any of it means. It adds nothing to kaspa-master-file or tn-master. tKAS has no value.
 
-### What
+Banana asked for the current release, a clock check, a stable hostname, a signed payout address, one manifest id, and an optional pin to the Banana node.
 
-**A.** The running storage process answers a signed Testnet-10 handshake for node `7e111471070c704b0a1048a603ec3ced7af299301a3f73db97327cade411e159`. The hello includes `paymentContext` `da99423f791318cad4c68b93f0e2ef65d6bb783d9641775bd02db310bf25bc49`. Public uploads are enabled. The checkout is tag `windows-testnet.33`, commit `a452a96eec51f45e2b7afbad3542dc88e3b89b70`.
+What we offered:
 
-**A.** One publication is a confirmed head on this node. Manifest `8c8d375fcb1a306ea708a8f3f31d5f0cebe2625b10a652e5c03af4e7f7c1f5c3`, name WinWallpapers, mode drive, no placement list. The head operation is CREATE, revision 1. The node log records `CONFIRMED` at 2026-12-03T00:30:23Z and a head authorization after it. A PoR monitor pass to the loopback peer and a second pass to the registered public endpoint both returned ok: 4 samples, 60 cells, receipt verified.
+- The storage process was moved to the tag Banana named, `windows-testnet.33`, commit `a452a96eec51f45e2b7afbad3542dc88e3b89b70`, on the same node id `7e111471070c704b0a1048a603ec3ced7af299301a3f73db97327cade411e159`. A hello after that printed `paymentContext` `da99423f791318cad4c68b93f0e2ef65d6bb783d9641775bd02db310bf25bc49`, with public uploads enabled. We do not claim we know what that field means beyond the words in Banana's note.
+- Three clock samples against pool.ntp.org at 06:02 local on 3 December 2026 printed +1.17 ms, +1.25 ms, and +1.15 ms. An earlier `w32tm /resync` printed that no time data was available. We do not claim the clock is correct.
+- The hostname Banana already had was left as it was. We could not offer a named Cloudflare tunnel or a DuckDNS name from this machine. The registered quick tunnel still answered a handshake when we tried. We do not claim it will keep that name.
+- The node key signed a payout attestation. The public file is pull request [33](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/pull/33). The address stays in that file. We do not claim it will be paid.
+- One publication was already a confirmed head on the node: manifest `8c8d375fcb1a306ea708a8f3f31d5f0cebe2625b10a652e5c03af4e7f7c1f5c3`, name WinWallpapers. The tool called `por-monitor` printed ok twice, once on the loopback peer and once on the registered public URL: 4 samples, 60 cells. A local file named `stp por` was still only `SIGNED`. We offer the WinWallpapers id because Banana asked for a manifest id. We do not claim the file is safe, complete, or retained.
+- The peer list was left empty. We did not find a public address for the Banana node, so we could not offer a pin.
 
-**A.** A second local publication, name `stp por`, is still `SIGNED` and is not a head. It is not the publication to challenge.
-
-**A.** The node key signed a payout attestation. The public file is pull request [33](https://github.com/bananaishere/Kaspa-CellCloud-Storage-Node/pull/33). The address stays in that file. This note does not copy it.
-
-**A.** Three clock samples against pool.ntp.org at 06:02 local on 3 December 2026 read +1.17 ms, +1.25 ms, and +1.15 ms. An earlier `w32tm /resync` reported that no time data was available. These samples do not show the 1.2 second lead.
-
-**A.** The registered public endpoint still completes a signed handshake for the same node id. `wanProven` in the doctor result is still hard-coded false. The hostname was not changed. This machine cannot receive an inbound port, and there is no named Cloudflare tunnel credential here. A DuckDNS name would not replace the quick tunnel. The registered quick tunnel remains, and it will change if that process restarts.
-
-**A.** The peer list is empty. No public endpoint for the Banana node was found in the open issues, so no mutual pin was written.
-
-### Why
-
-**A.** Release `windows-testnet.33` puts `paymentContext` in the handshake. Without it, the app skips the node for multi-node placement. The same release is what the PoR monitor expects.
-
-### How
-
-**A.** The process was restarted on the existing data directory and the existing node id. The payment RPC is a synced local Testnet-10 node. `peer/por-monitor.mjs --once` was run twice, origin `https://kaspacell.cloud`. `peer/payout.mjs` signed the attestation. The pull request adds only `payouts/<nodeId>.json`.
-
-### What this does not show
-
-**A.** A signed payout is not a payment. A PoR pass samples four cells. It does not prove the rest of the file, and it does not promise retention. The quick tunnel is not a stable hostname. An empty peer list means this node does not replicate to the Banana node.
-
-Sorry for the time.
+That is the help. It is an offer. It is not a finding.
